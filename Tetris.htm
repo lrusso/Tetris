@@ -464,8 +464,19 @@
         },
 
         getBooleanSetting: function getBooleanSetting(settingName) {
+          var name = "tetris" + settingName
+
+          // using the local storage first
           try {
-            var name = "tetris" + settingName
+            var storedValue = window.localStorage.getItem(name)
+
+            if (storedValue !== null) {
+              return storedValue === "true"
+            }
+          } catch (err) {}
+
+          // using the cookies as a fallback
+          try {
             var nameEQ = name + "="
             var ca = document.cookie.split(";")
 
@@ -488,9 +499,18 @@
         },
 
         setBooleanSetting: function setBooleanSetting(settingName, settingValue) {
+          var name = "tetris" + settingName
+          var value = String(settingValue)
+
+          // using the local storage first
           try {
-            var name = "tetris" + settingName
-            var value = String(settingValue)
+            window.localStorage.setItem(name, value)
+
+            return
+          } catch (err) {}
+
+          // using the cookies as a fallback
+          try {
             var days = 999
             var expires = ""
             if (days) {
@@ -1541,9 +1561,18 @@
         },
 
         setBooleanSetting: function setBooleanSetting(settingName, settingValue) {
+          var name = "tetris" + settingName
+          var value = String(settingValue)
+
+          // using the local storage first
           try {
-            var name = "tetris" + settingName
-            var value = String(settingValue)
+            window.localStorage.setItem(name, value)
+
+            return
+          } catch (err) {}
+
+          // using the cookies as a fallback
+          try {
             var days = 999
             var expires = ""
             if (days) {
