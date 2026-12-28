@@ -523,7 +523,7 @@
           } catch (err) {}
         },
 
-        toggleSound: function toggleSound() {
+        toggleSound: function toggleSound(button, pointer) {
           // restoring all the mobile swipe states (just in case)
           mobileMoveLeft = false
           mobileMoveRight = false
@@ -531,23 +531,32 @@
           mobileMoveDown = false
 
           // rejecting any slide and long press event - bugfix for safari on ios for enabling the audio context
-          if (
-            Math.abs(
-              this.game.input.activePointer.position.x - this.clickPositionX
-            ) >= 25
+          // (only for fingers, a mouse click is only rejected if it was released outside of the button)
+          if (!pointer.isMouse) {
+            if (
+              Math.abs(
+                this.game.input.activePointer.position.x - this.clickPositionX
+              ) >= 25
+            ) {
+              this.clickTimestamp = null
+              return
+            }
+            if (
+              Math.abs(
+                this.game.input.activePointer.position.y - this.clickPositionY
+              ) >= 25
+            ) {
+              this.clickTimestamp = null
+              return
+            }
+            if (this.getCurrentTime() - this.clickTimestamp >= 500) {
+              this.clickTimestamp = null
+              return
+            }
+          } else if (
+            !pointer.withinGame ||
+            !this.menuSoundButton.getBounds().contains(pointer.x, pointer.y)
           ) {
-            this.clickTimestamp = null
-            return
-          }
-          if (
-            Math.abs(
-              this.game.input.activePointer.position.y - this.clickPositionY
-            ) >= 25
-          ) {
-            this.clickTimestamp = null
-            return
-          }
-          if (this.getCurrentTime() - this.clickTimestamp >= 500) {
             this.clickTimestamp = null
             return
           }
